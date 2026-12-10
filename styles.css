@@ -22,6 +22,10 @@ a{color:var(--accent)}
 .brand{display:flex;gap:14px;align-items:center;max-width:900px}
 .brand p{color:var(--muted);font-size:14px}
 .logo{flex:none;width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.header-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:100%}
+.lang-switch{display:inline-flex;background:#ece5dd;padding:3px;border-radius:10px;gap:2px}
+.lang-switch .lang{border:0;background:transparent;padding:4px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--muted)}
+.lang-switch .lang.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
 .tabs{display:flex;gap:4px;background:#ece5dd;padding:4px;border-radius:10px;flex-wrap:wrap;max-width:100%}
 .tab{border:0;background:transparent;padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit;color:var(--muted)}
 .tab.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -41,7 +45,10 @@ main{padding:16px 28px 32px;max-width:1560px;margin:0 auto}
 @media (max-width:1150px){.layout-record,.layout2,.grid2{grid-template-columns:1fr}}
 @media (max-width:700px){
   .top, main{padding-left:16px;padding-right:16px}
+  .header-side{align-items:stretch}
+  .lang-switch{align-self:flex-end}
 }
+html:not(.i18n-ready) body{visibility:hidden}
 
 input[type=text],input[type=number],textarea,select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit;font-size:14px;background:#fdfbf9;color:var(--ink)}
 input[type=text],textarea{width:100%}

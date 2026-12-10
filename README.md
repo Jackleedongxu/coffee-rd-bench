@@ -15,6 +15,8 @@ No installation, no account, and no API key.
 1. Download this repository.
 2. Double-click `index.html`.
 
+The header has one switch, **中文 / English**. It changes the whole page, including the sample records and the written comparison. The choice stays in this browser after a refresh.
+
 A suggested order when you walk someone through it:
 
 1. **R&D records** — oat latte, autumn/winter launch. Each trial version on the left is marked as within the target cost or over it.
