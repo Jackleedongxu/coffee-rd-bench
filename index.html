@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coffee RD Bench · R&amp;D trial records and recipe costing for coffee</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">CR</span>
+    <div>
+      <h1>Coffee RD Bench <small>咖研台 · R&amp;D trial records and recipe costing for coffee</small></h1>
+      <p>For R&amp;D staff at coffee brands and roasters: keep the recipe, process and sensory scores of every trial version together, calculate the cost per cup, bag or can from ingredient prices, and put two versions side by side to see the trade-off between cost and flavor.</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="record">R&amp;D records</button>
+    <button class="tab" data-view="cost">Costing</button>
+    <button class="tab" data-view="compare">Version comparison</button>
+    <button class="tab" data-view="about">Direction &amp; evidence</button>
+  </nav>
+</header>
+
+<main>
+  <div class="sample-bar">
+    <span class="muted">R&amp;D projects</span>
+    <div id="project-list" class="pill-list"></div>
+    <span class="badge-demo">All projects, ingredients, prices, trial records and sensory scores on this page are fictional samples</span>
+  </div>
+
+  <!-- R&D records -->
+  <section id="view-record" class="view">
+    <div class="layout-record">
+      <aside class="panel">
+        <h2>Project</h2>
+        <div id="project-brief" class="brief"></div>
+        <h2>Trial versions</h2>
+        <div id="trial-list" class="trial-list"></div>
+        <button id="btn-new-trial" class="ghost full">+ New version from current</button>
+      </aside>
+
+      <section class="panel">
+        <div class="trial-head">
+          <h2 id="trial-title">Trial record</h2>
+          <span id="trial-stage" class="st"></span>
+        </div>
+        <div class="grid2">
+          <div><label>Goal of this version</label><input id="f-goal" type="text" /></div>
+          <div><label>What changed from the previous version</label><input id="f-change" type="text" /></div>
+        </div>
+        <label>Process notes</label>
+        <textarea id="f-process" rows="2"></textarea>
+
+        <h3>Recipe quantities</h3>
+        <div class="table-wrap"><table id="recipe-table"></table></div>
+        <div class="run-row">
+          <select id="add-material"></select>
+          <button id="btn-add-line" class="ghost">+ Add ingredient</button>
+        </div>
+        <p class="muted small">When the “Weight basis” of a green-coffee row is set to “Roasted”, the green-coffee input is back-calculated from the roast weight loss, and the green-coffee cost and roasting fee are calculated from that input.</p>
+
+        <h3>Sensory scores (1–10)</h3>
+        <div id="sensory-inputs" class="sensory-grid"></div>
+        <div class="grid2">
+          <div><label>Tasting notes</label><input id="f-snote" type="text" /></div>
+          <div><label>Decision for this version</label>
+            <select id="f-decision">
+              <option>Keep adjusting</option><option>Pending review</option><option>Finalist</option><option>Dropped</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Cost of this version</h2>
+        <div id="cost-cards" class="cards"></div>
+        <div id="cost-bars" class="bars"></div>
+        <h3>Project summary</h3>
+        <div id="project-summary"></div>
+        <div class="run-row">
+          <button id="btn-reset" class="ghost">Restore sample data</button>
+        </div>
+        <p class="muted small" id="save-hint">Changes are saved automatically in this browser.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Costing -->
+  <section id="view-cost" class="view" hidden>
+    <div class="layout2">
+      <section class="panel">
+        <h2 id="cost-title">Cost breakdown</h2>
+        <div class="inline-select">
+          <span class="muted">Version</span>
+          <div id="cost-trial-list" class="pill-list"></div>
+        </div>
+        <div class="table-wrap"><table id="cost-table"></table></div>
+        <div id="cost-total" class="total-box"></div>
+        <p class="muted small">How it is calculated: green-coffee cost = green-coffee input × green-coffee unit price. A roasted-coffee quantity is converted to green-coffee input as roasted ÷ (1 − roast weight loss). The roasting fee is charged on the green-coffee input. Other ingredients and packaging = quantity × unit price. A recipe counted per box (e.g. 10 bags per box) is divided by the number of bags per box to get the cost per bag.</p>
+
+        <h3>Ingredient price-increase simulation</h3>
+        <div class="shock-row">
+          <select id="shock-material"></select>
+          <label class="inline">Increase <input id="shock-pct" type="number" value="20" step="5" /> %</label>
+          <button id="btn-shock" class="primary">Simulate</button>
+        </div>
+        <div class="table-wrap"><table id="shock-table"></table></div>
+      </section>
+
+      <aside class="panel">
+        <h2>Ingredient price library</h2>
+        <p class="muted small">After a price is changed, every version that uses that ingredient is recalculated.</p>
+        <div class="table-wrap"><table id="material-table"></table></div>
+        <label>Roasting fee (CNY/kg green coffee)</label>
+        <input id="roast-fee" type="number" step="0.5" min="0" />
+      </aside>
+    </div>
+  </section>
+
+  <!-- Version comparison -->
+  <section id="view-compare" class="view" hidden>
+    <div class="panel">
+      <div class="compare-pick">
+        <label class="inline">Earlier version <select id="cmp-a"></select></label>
+        <label class="inline">Later version <select id="cmp-b"></select></label>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3>Recipe changes</h3>
+          <div class="table-wrap"><table id="cmp-recipe"></table></div>
+        </div>
+        <div>
+          <h3>Cost change breakdown (by ingredient)</h3>
+          <div class="table-wrap"><table id="cmp-bridge"></table></div>
+        </div>
+      </div>
+      <h3>Sensory score comparison</h3>
+      <div class="table-wrap"><table id="cmp-sensory"></table></div>
+      <h3>Comparison analysis</h3>
+      <p class="muted small">The text below is generated by rules written into the page: it compares the cost difference, breaks down which ingredients caused the cost change, checks the result against the target cost, and compares the sensory scores. No large language model is connected.</p>
+      <div id="cmp-narrative" class="narrative"></div>
+      <div class="callout" id="cmp-callout"></div>
+    </div>
+  </section>
+
+  <!-- Direction & evidence -->
+  <section id="view-about" class="view" hidden>
+    <div class="panel about">
+      <h2>Direction and evidence for this product</h2>
+      <div id="about-content"></div>
+    </div>
+  </section>
+</main>
+
+<script src="samples.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
