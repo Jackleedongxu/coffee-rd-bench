@@ -1,4 +1,4 @@
-// Costing and comparison-analysis engine. All rules are written out in the open; no large language model is connected.
+// Costing and comparison rules. The written comparison is produced by these rules.
 (function (root) {
   const round = (n, d = 2) => Math.round((n + Number.EPSILON) * 10 ** d) / 10 ** d;
   const money = (n) => round(n, 2).toFixed(2);

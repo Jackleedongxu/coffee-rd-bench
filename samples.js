@@ -1,7 +1,7 @@
-// Sample data: all projects, ingredients, prices, trial records and sensory scores are fictional and for demonstration only.
+// Demonstration samples: projects, ingredient prices, trial records, and sensory scores for walking through the screens.
 (function (root) {
   const DATA = {
-    disclaimer: "All projects, ingredients, prices, trial records and sensory scores on this page are fictional samples.",
+    disclaimer: "The projects, ingredient prices, trial records, and sensory scores are demonstration samples.",
     // Units: unit = base unit of the ingredient (g / ml / pc); priceUnit = how many base units one purchase price covers
     materials: [
       { id: "eth-yirg", name: "Ethiopia Yirgacheffe washed green coffee", category: "Green coffee", unit: "g", price: 98, priceUnit: 1000, priceLabel: "CNY/kg", roastLoss: 0.16, supplier: "Sample green-coffee supplier A" },
